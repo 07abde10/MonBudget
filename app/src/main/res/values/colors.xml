@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clair_primary">#0F8A5F</color>
+    <color name="clair_primary_dark">#0A6B49</color>
+    <color name="clair_background">#F4F6F5</color>
+    <color name="clair_card">#FFFFFF</color>
+    <color name="clair_text">#111827</color>
+    <color name="clair_text_secondary">#6B7280</color>
+    <color name="clair_danger">#E5484D</color>
+    <color name="clair_warning">#F5A524</color>
+
+    <color name="sombre_background">#0D1014</color>
+    <color name="sombre_card">#1A1F26</color>
+    <color name="sombre_lime">#C6F432</color>
+    <color name="sombre_text">#F3F4F6</color>
+    <color name="sombre_text_secondary">#7C8BA1</color>
+    <color name="sombre_danger">#FF5C5C</color>
+    <color name="sombre_warning">#F5A524</color>
+
+    <color name="chaleureux_coral">#FF6B4A</color>
+    <color name="chaleureux_coral_dark">#E0532F</color>
+    <color name="chaleureux_background">#FFF6EE</color>
+    <color name="chaleureux_card">#FFFFFF</color>
+    <color name="chaleureux_text">#2B2140</color>
+    <color name="chaleureux_text_secondary">#7A6F8F</color>
+    <color name="chaleureux_violet">#5B4BDB</color>
+    <color name="chaleureux_violet_light">#ECE9FF</color>
+    <color name="chaleureux_success">#2BB673</color>
+    <color name="chaleureux_danger">#E5484D</color>
+    <color name="chaleureux_warning">#F5A524</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

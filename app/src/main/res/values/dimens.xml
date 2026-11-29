@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_ecran">16dp</dimen>
+    <dimen name="padding_carte">16dp</dimen>
+    <dimen name="texte_titre">22sp</dimen>
+    <dimen name="texte_montant_grand">32sp</dimen>
+    <dimen name="texte_normal">15sp</dimen>
+    <dimen name="texte_petit">13sp</dimen>
+    <dimen name="hauteur_nav">72dp</dimen>
+    <dimen name="taille_bouton_plus">56dp</dimen>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
+
+    <EditText
+        android:id="@+id/editMarchand"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints=""
+        android:hint="@string/marchand"
+        android:inputType="textCapWords"
+        android:maxLength="40"
+        android:maxLines="1" />
+
+    <EditText
+        android:id="@+id/editMontant"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:autofillHints=""
+        android:digits="0123456789.,"
+        android:hint="@string/hint_montant_mad"
+        android:inputType="numberDecimal"
+        android:maxLength="10" />
+
+</LinearLayout>

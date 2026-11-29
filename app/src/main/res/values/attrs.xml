@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="colorPrimaryApp" format="color" />
+    <attr name="colorBackgroundApp" format="color" />
+    <attr name="colorCardApp" format="color" />
+    <attr name="colorTextApp" format="color" />
+    <attr name="colorTextSecondaryApp" format="color" />
+    <attr name="colorNumberApp" format="color" />    <attr name="colorWarning" format="color" />    <attr name="colorDanger" format="color" />    <attr name="colorSuccess" format="color" />    <attr name="colorAccentButton" format="color" />    <attr name="colorOnAccent" format="color" />    <attr name="colorDailyText" format="color" />    <attr name="colorDailyBg" format="color" />
+    <attr name="cardCorner" format="dimension" />    <attr name="dailyTextSize" format="dimension" />
+</resources>

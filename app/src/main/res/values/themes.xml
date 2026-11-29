@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MonBudget.Clair" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/clair_primary</item>
+        <item name="colorPrimaryVariant">@color/clair_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/clair_primary</item>
+        <item name="android:statusBarColor">@color/clair_primary_dark</item>
+        <item name="android:windowBackground">@color/clair_background</item>
+        <item name="android:textColorPrimary">@color/clair_text</item>
+
+        <item name="colorPrimaryApp">@color/clair_primary</item>
+        <item name="colorBackgroundApp">@color/clair_background</item>
+        <item name="colorCardApp">@color/clair_card</item>
+        <item name="colorTextApp">@color/clair_text</item>
+        <item name="colorTextSecondaryApp">@color/clair_text_secondary</item>
+        <item name="colorNumberApp">@color/clair_text</item>
+        <item name="colorWarning">@color/clair_warning</item>
+        <item name="colorDanger">@color/clair_danger</item>
+        <item name="colorSuccess">@color/clair_primary</item>
+        <item name="colorAccentButton">@color/clair_primary</item>
+        <item name="colorOnAccent">@color/white</item>
+        <item name="colorDailyText">@color/clair_primary</item>
+        <item name="colorDailyBg">@color/transparent</item>
+        <item name="cardCorner">8dp</item>
+        <item name="dailyTextSize">15sp</item>
+    </style>
+
+    <style name="Theme.MonBudget.Sombre" parent="Theme.MaterialComponents">
+        <item name="colorPrimary">@color/sombre_lime</item>
+        <item name="colorPrimaryVariant">@color/sombre_card</item>
+        <item name="colorOnPrimary">@color/sombre_background</item>
+        <item name="colorSecondary">@color/sombre_lime</item>
+        <item name="colorSurface">@color/sombre_card</item>
+        <item name="android:statusBarColor">@color/sombre_background</item>
+        <item name="android:windowBackground">@color/sombre_background</item>
+        <item name="android:textColorPrimary">@color/sombre_text</item>
+
+        <item name="colorPrimaryApp">@color/sombre_lime</item>
+        <item name="colorBackgroundApp">@color/sombre_background</item>
+        <item name="colorCardApp">@color/sombre_card</item>
+        <item name="colorTextApp">@color/sombre_text</item>
+        <item name="colorTextSecondaryApp">@color/sombre_text_secondary</item>
+        <item name="colorNumberApp">@color/sombre_lime</item>
+        <item name="colorWarning">@color/sombre_warning</item>
+        <item name="colorDanger">@color/sombre_danger</item>
+        <item name="colorSuccess">@color/sombre_lime</item>
+        <item name="colorAccentButton">@color/sombre_lime</item>
+        <item name="colorOnAccent">@color/sombre_background</item>
+        <item name="colorDailyText">@color/sombre_text_secondary</item>
+        <item name="colorDailyBg">@color/transparent</item>
+        <item name="cardCorner">14dp</item>
+        <item name="dailyTextSize">15sp</item>
+    </style>
+
+    <style name="Theme.MonBudget.Chaleureux" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/chaleureux_coral</item>
+        <item name="colorPrimaryVariant">@color/chaleureux_coral_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/chaleureux_violet</item>
+        <item name="android:statusBarColor">@color/chaleureux_coral_dark</item>
+        <item name="android:windowBackground">@color/chaleureux_background</item>
+        <item name="android:textColorPrimary">@color/chaleureux_text</item>
+
+        <item name="colorPrimaryApp">@color/chaleureux_coral</item>
+        <item name="colorBackgroundApp">@color/chaleureux_background</item>
+        <item name="colorCardApp">@color/chaleureux_card</item>
+        <item name="colorTextApp">@color/chaleureux_text</item>
+        <item name="colorTextSecondaryApp">@color/chaleureux_text_secondary</item>
+        <item name="colorNumberApp">@color/chaleureux_violet</item>
+        <item name="colorWarning">@color/chaleureux_warning</item>
+        <item name="colorDanger">@color/chaleureux_danger</item>
+        <item name="colorSuccess">@color/chaleureux_success</item>
+        <item name="colorAccentButton">@color/chaleureux_coral</item>
+        <item name="colorOnAccent">@color/white</item>
+        <item name="colorDailyText">@color/chaleureux_violet</item>
+        <item name="colorDailyBg">@color/chaleureux_violet_light</item>
+        <item name="cardCorner">28dp</item>
+        <item name="dailyTextSize">22sp</item>
+    </style>
+
+</resources>

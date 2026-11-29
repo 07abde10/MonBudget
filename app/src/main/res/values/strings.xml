@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonBudget</string>
+
+    <string name="nav_accueil">Accueil</string>
+    <string name="nav_depenses">Dépenses</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_recus">Reçus</string>
+    <string name="cd_ajouter">Nouvelle dépense</string>
+
+    <string name="default_user_name">Sara</string>
+    <string name="bonjour_nom">Bonjour, %1$s</string>
+    <string name="depense_en_mois">Dépensé en %1$s</string>
+    <string name="montant_mad">%1$s MAD</string>
+    <string name="moins_montant">-%1$s</string>
+    <string name="pourcent_budget">%1$d %% du budget</string>
+    <string name="reste_mad">Reste %1$s MAD</string>
+    <string name="depassement_mad">Dépassement de %1$s MAD</string>
+    <string name="par_jour">≈ %1$s MAD / jour</string>
+    <string name="cette_semaine">Cette semaine</string>
+    <string name="recentes">Récentes</string>
+    <string name="tout_voir">Tout voir</string>
+    <string name="categorie_date">%1$s · %2$s</string>
+    <string name="aujourdhui">Aujourd\'hui</string>
+    <string name="hier">Hier</string>
+    <string name="aucune_depense">Aucune dépense pour le moment.\nAppuyez sur + pour en ajouter une.</string>
+
+    <string name="jour_lundi">L</string>
+    <string name="jour_mardi">M</string>
+    <string name="jour_mercredi">M</string>
+    <string name="jour_jeudi">J</string>
+    <string name="jour_vendredi">V</string>
+    <string name="jour_samedi">S</string>
+    <string name="jour_dimanche">D</string>
+
+    <string-array name="categories">
+        <item>Courses</item>
+        <item>Transport</item>
+        <item>Factures</item>
+        <item>Loisirs</item>
+        <item>Santé</item>
+    </string-array>
+    <string name="cat_courses">Courses</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_factures">Factures</string>
+    <string name="cat_loisirs">Loisirs</string>
+    <string name="cat_sante">Santé</string>
+
+    <string-array name="paiements">
+        <item>Carte</item>
+        <item>Espèces</item>
+    </string-array>
+
+    <string name="titre_nouvelle">Nouvelle dépense</string>
+    <string name="titre_modifier">Modifier la dépense</string>
+    <string name="fermer">Fermer</string>
+    <string name="hint_montant">0,00</string>
+    <string name="hint_montant_mad">Montant (MAD)</string>
+    <string name="mad">MAD</string>
+    <string name="categorie">Catégorie</string>
+    <string name="marchand">Marchand</string>
+    <string name="hint_marchand">Ex : Marjane</string>
+    <string name="date">Date</string>
+    <string name="paiement">Paiement</string>
+    <string name="justificatif">Justificatif</string>
+    <string name="prendre_photo">Photo</string>
+    <string name="galerie">Galerie</string>
+    <string name="astuce_photo">Facultatif : prenez le reçu en photo ou choisissez une image.</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="annuler">Annuler</string>
+    <string name="depense_ajoutee">Dépense enregistrée</string>
+    <string name="depense_modifiee">Dépense modifiée</string>
+    <string name="erreur_montant">Montant invalide : entrez un nombre supérieur à 0</string>
+    <string name="erreur_montant_grand">Montant trop grand</string>
+    <string name="erreur_marchand">Indiquez le marchand</string>
+    <string name="erreur_categorie">Choisissez une catégorie</string>
+    <string name="erreur_camera">Aucune application appareil photo</string>
+    <string name="erreur_galerie">Impossible d\'ouvrir l\'image</string>
+    <string name="erreur_photo">Photo introuvable</string>
+    <string name="permission_camera_refusee">Permission refusée : la photo du reçu n\'est pas possible sans l\'appareil photo.</string>
+
+    <string name="rechercher_depense">Rechercher (marchand ou catégorie)</string>
+    <string name="toutes_depenses">Toutes les dépenses</string>
+    <string name="col_categorie">Catégorie</string>
+    <string name="col_total">Total</string>
+    <string name="col_part">Part</string>
+    <string name="col_budget">Budget</string>
+    <string name="pourcent">%1$d %%</string>
+    <string name="total_mois">Total du mois</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="supprimer_titre">Supprimer cette dépense ?</string>
+    <string name="supprimer_message">%1$s : %2$s MAD.\nCette action est définitive.</string>
+    <string name="depense_supprimee">Dépense supprimée</string>
+
+    <string name="budget_total">Budget total</string>
+    <string name="depense">Dépensé</string>
+    <string name="reste">Reste</string>
+    <string name="modifier_budget_mensuel">Modifier le budget mensuel</string>
+    <string name="par_categorie">Par catégorie</string>
+    <string name="astuce_budget">Appuyez sur une catégorie pour changer son budget.</string>
+    <string name="sur">%1$s / %2$s</string>
+    <string name="alerte_depasse">%1$s dépasse le budget de %2$s MAD</string>
+    <string name="budget_de">Budget %1$s</string>
+    <string name="budget_mensuel">Budget mensuel</string>
+    <string name="budget_saisie">Montant en MAD pour ce mois</string>
+    <string name="erreur_budget">Budget invalide : entrez un nombre supérieur à 0</string>
+    <string name="budget_enregistre">Budget enregistré</string>
+
+    <string name="titre_recus">Reçus</string>
+    <string name="rechercher_recu">Rechercher (marchand ou montant)</string>
+    <string name="aucun_recu">Aucun reçu.\nAjoutez une photo avec l\'appareil photo en haut.</string>
+    <string name="non_lie">Non lié</string>
+    <string name="recu_lie">Lié à une dépense</string>
+    <string name="nouveau_recu">Nouveau reçu</string>
+    <string name="recu_ajoute">Reçu ajouté</string>
+    <string name="recu_infos">%1$s · %2$s MAD · %3$s</string>
+    <string name="creer_depense">Créer la dépense</string>
+    <string name="supprimer_recu_titre">Supprimer ce reçu ?</string>
+    <string name="supprimer_recu_message">La photo sera supprimée.</string>
+    <string name="recu_supprime">Reçu supprimé</string>
+
+    <string name="choisir_theme">Choisir le thème</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_chaleureux">Chaleureux</string>
+    <string name="theme_clair_desc">Clair : vert, simple</string>
+    <string name="theme_sombre_desc">Sombre : fond noir, accents lime</string>
+    <string name="theme_chaleureux_desc">Chaleureux : corail et violet, très arrondi</string>
+    <string name="apercu">Aperçu</string>
+    <string name="appliquer">Appliquer</string>
+    <string name="theme_applique">Thème appliqué : %1$s</string>
+
+    <string name="stats_titre">Statistiques du mois</string>
+    <string name="nb_depenses">%1$d dép.</string>
+    <string name="conversion">Conversion du total</string>
+    <string name="en_euros">En euros</string>
+    <string name="en_dollars">En dollars</string>
+    <string name="tiret">–</string>
+    <string name="actualiser">Actualiser</string>
+    <string name="chargement">Chargement des taux…</string>
+    <string name="taux_info">1 MAD = %1$s € · %2$s $</string>
+    <string name="taux_indisponibles">Taux indisponibles</string>
+    <string name="erreur_connexion">Connexion impossible : vérifiez internet et réessayez.</string>
+
+    <string name="notif_canal">Alertes budget</string>
+    <string name="notif_titre_80">Budget %1$s à 80 %%</string>
+    <string name="notif_titre_100">Budget %1$s atteint</string>
+    <string name="notif_message">%1$s MAD dépensés sur %2$s MAD ce mois-ci</string>
+
+    <string name="menu_theme">Thème</string>
+    <string name="menu_budget">Budget</string>
+    <string name="menu_stats">Statistiques</string>
+    <string name="menu_apropos">À propos</string>
+
+    <string name="apropos_titre">À propos de MonBudget</string>
+    <string name="apropos_message">MonBudget suit vos dépenses, respecte votre budget et garde vos justificatifs au même endroit.</string>
+    <string name="ok">OK</string>
+</resources>

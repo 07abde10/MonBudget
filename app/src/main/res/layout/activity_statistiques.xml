@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackgroundApp"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_ecran">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/stats_titre"
+            android:textColor="?attr/colorTextApp"
+            android:textSize="@dimen/texte_titre"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtTotal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/colorNumberApp"
+            android:textSize="@dimen/texte_montant_grand"
+            android:textStyle="bold" />
+
+        <TableLayout
+            android:id="@+id/tableStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:padding="@dimen/padding_carte"
+            android:stretchColumns="0">
+
+            <TableRow>
+
+                <TextView
+                    android:text="@string/col_categorie"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="@dimen/texte_petit" />
+
+                <TextView
+                    android:gravity="end"
+                    android:paddingEnd="12dp"
+                    android:text="@string/col_total"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="@dimen/texte_petit" />
+
+                <TextView
+                    android:gravity="end"
+                    android:paddingEnd="12dp"
+                    android:text="@string/col_part"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="@dimen/texte_petit" />
+
+                <TextView
+                    android:gravity="end"
+                    android:paddingEnd="12dp"
+                    android:text="@string/col_budget"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="@dimen/texte_petit" />
+            </TableRow>
+        </TableLayout>
+
+        <TextView
+            style="@style/TitreChamp"
+            android:text="@string/conversion" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_carte">
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="0">
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+
+                    <TextView
+                        android:text="@string/en_euros"
+                        android:textColor="?attr/colorTextSecondaryApp"
+                        android:textSize="@dimen/texte_normal" />
+
+                    <TextView
+                        android:id="@+id/txtEur"
+                        android:gravity="end"
+                        android:text="@string/tiret"
+                        android:textColor="?attr/colorTextApp"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </TableRow>
+
+                <TableRow android:paddingTop="4dp" android:paddingBottom="4dp">
+
+                    <TextView
+                        android:text="@string/en_dollars"
+                        android:textColor="?attr/colorTextSecondaryApp"
+                        android:textSize="@dimen/texte_normal" />
+
+                    <TextView
+                        android:id="@+id/txtUsd"
+                        android:gravity="end"
+                        android:text="@string/tiret"
+                        android:textColor="?attr/colorTextApp"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </TableRow>
+            </TableLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ProgressBar
+                    android:id="@+id/progressTaux"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="8dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txtInfoTaux"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnActualiser"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/actualiser"
+                    android:textColor="?attr/colorPrimaryApp" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackgroundApp"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btnFermer"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/fermer"
+            android:src="@drawable/ic_close"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="?attr/colorTextApp" />
+
+        <TextView
+            android:id="@+id/txtTitre"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titre_nouvelle"
+            android:textColor="?attr/colorTextApp"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_ecran">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:padding="@dimen/padding_carte">
+
+                <EditText
+                    android:id="@+id/editMontant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:autofillHints=""
+                    android:background="@null"
+                    android:digits="0123456789.,"
+                    android:gravity="end"
+                    android:hint="@string/hint_montant"
+                    android:inputType="numberDecimal"
+                    android:maxLength="10"
+                    android:minWidth="120dp"
+                    android:textColor="?attr/colorNumberApp"
+                    android:textColorHint="?attr/colorTextSecondaryApp"
+                    android:textSize="@dimen/texte_montant_grand"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/mad"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/categorie" />
+
+            <RadioGroup
+                android:id="@+id/radioCategorie"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <RadioButton
+                    android:id="@+id/radioCourses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cat_courses"
+                    android:textColor="?attr/colorTextApp" />
+
+                <RadioButton
+                    android:id="@+id/radioTransport"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cat_transport"
+                    android:textColor="?attr/colorTextApp" />
+
+                <RadioButton
+                    android:id="@+id/radioFactures"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cat_factures"
+                    android:textColor="?attr/colorTextApp" />
+
+                <RadioButton
+                    android:id="@+id/radioLoisirs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cat_loisirs"
+                    android:textColor="?attr/colorTextApp" />
+
+                <RadioButton
+                    android:id="@+id/radioSante"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cat_sante"
+                    android:textColor="?attr/colorTextApp" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/marchand" />
+
+            <EditText
+                android:id="@+id/editMarchand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:hint="@string/hint_marchand"
+                android:inputType="textCapWords"
+                android:maxLength="40"
+                android:maxLines="1"
+                android:textColor="?attr/colorTextApp"
+                android:textColorHint="?attr/colorTextSecondaryApp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TitreChamp"
+                        android:text="@string/date" />
+
+                    <EditText
+                        android:id="@+id/editDate"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints=""
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:drawableEnd="@drawable/ic_calendar"
+                        android:drawableTint="?attr/colorTextSecondaryApp"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:textColor="?attr/colorTextApp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/TitreChamp"
+                        android:text="@string/paiement" />
+
+                    <Spinner
+                        android:id="@+id/spinnerPaiement"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/justificatif" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/padding_carte">
+
+                <ImageView
+                    android:id="@+id/imgRecu"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="@string/justificatif"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPhoto"
+                        style="?attr/borderlessButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:icon="@drawable/ic_camera"
+                        app:iconTint="?attr/colorPrimaryApp"
+                        android:text="@string/prendre_photo"
+                        android:textColor="?attr/colorPrimaryApp" />
+
+                    <Button
+                        android:id="@+id/btnGalerie"
+                        style="?attr/borderlessButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:icon="@drawable/ic_image"
+                        app:iconTint="?attr/colorPrimaryApp"
+                        android:text="@string/galerie"
+                        android:textColor="?attr/colorPrimaryApp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/astuce_photo"
+                    android:textColor="?attr/colorTextSecondaryApp"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnEnregistrer"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_margin="@dimen/padding_ecran"
+        android:text="@string/enregistrer"
+        android:textSize="16sp" />
+
+</LinearLayout>

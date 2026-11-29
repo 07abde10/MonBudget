@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackgroundApp"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_ecran">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/choisir_theme"
+            android:textColor="?attr/colorTextApp"
+            android:textSize="@dimen/texte_titre"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/radioThemes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/radioClair"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/theme_clair_desc"
+                android:textColor="?attr/colorTextApp" />
+
+            <RadioButton
+                android:id="@+id/radioSombre"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/theme_sombre_desc"
+                android:textColor="?attr/colorTextApp" />
+
+            <RadioButton
+                android:id="@+id/radioChaleureux"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="@string/theme_chaleureux_desc"
+                android:textColor="?attr/colorTextApp" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/TitreChamp"
+            android:text="@string/apercu" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_card"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <View
+                android:id="@+id/apercuFond"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:layout_weight="1" />
+
+            <View
+                android:id="@+id/apercuCarte"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:layout_weight="1" />
+
+            <View
+                android:id="@+id/apercuPrincipal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:layout_weight="1" />
+
+            <View
+                android:id="@+id/apercuAccent"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnAppliquer"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/appliquer" />
+
+    </LinearLayout>
+</ScrollView>
