@@ -75,7 +75,7 @@ public class PhotoActivity extends BaseActivity {
         }
 
         txtInfos.setText(getString(R.string.recu_infos, recu.getMarchand(),
-                Utils.formatMontant(recu.getMontant()), Utils.dateLongue(recu.getDate())));
+                Utils.formatMontant(recu.getMontantCents()), Utils.dateLongue(recu.getDate())));
 
         if (recu.estLie()) {
             txtStatut.setText(R.string.recu_lie);

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MonBudget</string>
+    <string name="app_name">BudgetINO</string>
 
     <string name="nav_accueil">Accueil</string>
     <string name="nav_depenses">Dépenses</string>
@@ -8,7 +8,6 @@
     <string name="nav_recus">Reçus</string>
     <string name="cd_ajouter">Nouvelle dépense</string>
 
-    <string name="default_user_name">Sara</string>
     <string name="bonjour_nom">Bonjour, %1$s</string>
     <string name="depense_en_mois">Dépensé en %1$s</string>
     <string name="montant_mad">%1$s MAD</string>
@@ -151,8 +150,37 @@
     <string name="menu_budget">Budget</string>
     <string name="menu_stats">Statistiques</string>
     <string name="menu_apropos">À propos</string>
+    <string name="menu_deconnexion">Déconnexion</string>
 
     <string name="apropos_titre">À propos de MonBudget</string>
     <string name="apropos_message">MonBudget suit vos dépenses, respecte votre budget et garde vos justificatifs au même endroit.</string>
     <string name="ok">OK</string>
+
+    <!-- authentification -->
+    <string name="champ_nom">Nom</string>
+    <string name="titre_inscription">Créer un compte</string>
+    <string name="titre_connexion">Connexion</string>
+    <string name="sous_titre_inscription">Renseignez vos informations pour créer votre compte.</string>
+    <string name="sous_titre_connexion">Connectez-vous pour accéder à votre budget.</string>
+    <string name="champ_email">E-mail</string>
+    <string name="champ_mot_de_passe">Mot de passe</string>
+    <string name="champ_confirmer_mot_de_passe">Confirmer le mot de passe</string>
+    <string name="hint_nom">Votre nom</string>
+    <string name="hint_email">exemple@email.com</string>
+    <string name="hint_mot_de_passe">••••••••</string>
+    <string name="hint_confirmer_mot_de_passe">••••••••</string>
+    <string name="bouton_sinscrire">S\'inscrire</string>
+    <string name="bouton_se_connecter">Se connecter</string>
+    <string name="lien_vers_connexion">Déjà un compte ? Se connecter</string>
+    <string name="lien_vers_inscription">Pas encore de compte ? S\'inscrire</string>
+
+    <string name="erreur_champs_obligatoires">Veuillez remplir tous les champs.</string>
+    <string name="erreur_email_invalide">L\'adresse e-mail n\'est pas valide.</string>
+    <string name="erreur_mot_de_passe_pas_identique">Les mots de passe ne sont pas identiques.</string>
+    <string name="erreur_mot_de_passe_court">Le mot de passe doit contenir au moins 6 caractères.</string>
+    <string name="erreur_email_deja_utilise">Cet e-mail est déjà utilisé.</string>
+    <string name="erreur_email_ou_mot_de_passe">E-mail ou mot de passe incorrect.</string>
+
+    <string name="inscription_reussie">Compte créé avec succès</string>
+    <string name="connexion_reussie">Connexion réussie</string>
 </resources>

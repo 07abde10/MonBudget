@@ -21,4 +21,9 @@
         android:id="@+id/action_apropos"
         android:title="@string/menu_apropos"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_deconnexion"
+        android:title="@string/menu_deconnexion"
+        app:showAsAction="never" />
 </menu>

@@ -15,18 +15,21 @@ public class Utils {
     // dates are saved like this: 2026-11-28
     private static final String PATTERN_DATE = "yyyy-MM-dd";
 
-    // 4280 -> "4 280,00"
-    public static String formatMontant(double montant) {
+    // 428000 cents -> "4 280,00"
+    public static String formatMontant(long montantCents) {
+        double montant = montantCents / 100.0;
         return String.format(Locale.FRANCE, "%,.2f", montant);
     }
 
-    // 312.5 -> "312.50" (to put back in an EditText)
-    public static String montantPourSaisie(double montant) {
+    // 31250 cents -> "312.50" (to put back in an EditText)
+    public static String montantPourSaisie(long montantCents) {
+        double montant = montantCents / 100.0;
         return String.format(Locale.US, "%.2f", montant);
     }
 
-    // 1720 -> "1 720"
-    public static String formatMontantCourt(double montant) {
+    // 172000 cents -> "1 720"
+    public static String formatMontantCourt(long montantCents) {
+        double montant = montantCents / 100.0;
         return String.format(Locale.FRANCE, "%,.0f", montant);
     }
 
@@ -80,14 +83,15 @@ public class Utils {
         return cal;
     }
 
-    // "312,50" or "312.50" -> 312.5, returns -1 if the text is not a number
-    public static double parseMontant(String texte) {
+    // "312,50" or "312.50" -> 31250 cents, returns -1 if the text is not a number
+    public static long parseMontant(String texte) {
         String t = texte.trim().replace(" ", "").replace(",", ".");
         if (t.isEmpty()) {
             return -1;
         }
         try {
-            return Double.parseDouble(t);
+            double montant = Double.parseDouble(t);
+            return Math.round(montant * 100);
         } catch (NumberFormatException e) {
             return -1;
         }

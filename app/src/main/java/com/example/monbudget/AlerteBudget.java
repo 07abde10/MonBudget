@@ -13,14 +13,14 @@ public class AlerteBudget {
     public static void verifier(Context context, String categorie) {
         DatabaseHelper db = new DatabaseHelper(context);
         String mois = Utils.moisCourant();
-        double depense = db.totalCategorieMois(categorie, mois);
-        double budget = db.getBudget(categorie);
+        long depenseCents = db.totalCategorieMois(categorie, mois);
+        long budgetCents = db.getBudget(categorie);
         db.close();
 
-        if (budget <= 0) {
+        if (budgetCents <= 0) {
             return;
         }
-        double pourcent = depense * 100 / budget;
+        double pourcent = (double) depenseCents * 100 / budgetCents;
 
         // each alert is sent only once per category and per month
         SharedPreferences prefs = context.getSharedPreferences("alertes", Context.MODE_PRIVATE);
@@ -31,14 +31,14 @@ public class AlerteBudget {
             prefs.edit().putBoolean(cle100, true).putBoolean(cle80, true).apply();
             envoyer(context,
                     context.getString(R.string.notif_titre_100, categorie),
-                    context.getString(R.string.notif_message, Utils.formatMontantCourt(depense),
-                            Utils.formatMontantCourt(budget)));
+                    context.getString(R.string.notif_message, Utils.formatMontantCourt(depenseCents),
+                            Utils.formatMontantCourt(budgetCents)));
         } else if (pourcent >= 80 && pourcent < 100 && !prefs.getBoolean(cle80, false)) {
             prefs.edit().putBoolean(cle80, true).apply();
             envoyer(context,
                     context.getString(R.string.notif_titre_80, categorie),
-                    context.getString(R.string.notif_message, Utils.formatMontantCourt(depense),
-                            Utils.formatMontantCourt(budget)));
+                    context.getString(R.string.notif_message, Utils.formatMontantCourt(depenseCents),
+                            Utils.formatMontantCourt(budgetCents)));
         }
     }
 

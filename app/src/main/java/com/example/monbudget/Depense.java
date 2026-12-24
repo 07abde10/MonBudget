@@ -3,16 +3,16 @@ package com.example.monbudget;
 public class Depense {
 
     private int id;
-    private double montant;
+    private long montantCents;   // stored in cents to avoid floating-point rounding errors
     private String categorie;
     private String marchand;
     private String date;        // yyyy-MM-dd
     private String paiement;
 
-    public Depense(int id, double montant, String categorie, String marchand,
+    public Depense(int id, long montantCents, String categorie, String marchand,
                    String date, String paiement) {
         this.id = id;
-        this.montant = montant;
+        this.montantCents = montantCents;
         this.categorie = categorie;
         this.marchand = marchand;
         this.date = date;
@@ -27,8 +27,17 @@ public class Depense {
         this.id = id;
     }
 
+    public long getMontantCents() {
+        return montantCents;
+    }
+
+    public void setMontantCents(long montantCents) {
+        this.montantCents = montantCents;
+    }
+
+    // backward-compatible helper: returns the amount as a double (for display only)
     public double getMontant() {
-        return montant;
+        return montantCents / 100.0;
     }
 
     public String getCategorie() {

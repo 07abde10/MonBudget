@@ -5,15 +5,15 @@ public class Recu {
     private int id;
     private String photo;       // path of the image file
     private String marchand;
-    private double montant;
+    private long montantCents;  // stored in cents to avoid floating-point rounding errors
     private String date;        // yyyy-MM-dd
     private int depenseId;      // 0 = not linked to an expense
 
-    public Recu(int id, String photo, String marchand, double montant, String date, int depenseId) {
+    public Recu(int id, String photo, String marchand, long montantCents, String date, int depenseId) {
         this.id = id;
         this.photo = photo;
         this.marchand = marchand;
-        this.montant = montant;
+        this.montantCents = montantCents;
         this.date = date;
         this.depenseId = depenseId;
     }
@@ -30,8 +30,13 @@ public class Recu {
         return marchand;
     }
 
+    public long getMontantCents() {
+        return montantCents;
+    }
+
+    // backward-compatible helper: returns the amount as a double (for display only)
     public double getMontant() {
-        return montant;
+        return montantCents / 100.0;
     }
 
     public String getDate() {

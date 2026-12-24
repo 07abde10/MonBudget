@@ -62,7 +62,7 @@ public class DepensesActivity extends BaseActivity {
 
                 String quand = Utils.labelDate(DepensesActivity.this, d.getDate());
                 txtSousTitre.setText(getString(R.string.categorie_date, d.getCategorie(), quand));
-                txtMontant.setText(getString(R.string.moins_montant, Utils.formatMontant(d.getMontant())));
+                txtMontant.setText(getString(R.string.moins_montant, Utils.formatMontant(d.getMontantCents())));
                 return ligne;
             }
         };
@@ -167,29 +167,29 @@ public class DepensesActivity extends BaseActivity {
         }
 
         String[] categories = getResources().getStringArray(R.array.categories);
-        double[] totaux = new double[categories.length];
-        double totalMois = 0;
+        long[] totauxCents = new long[categories.length];
+        long totalMoisCents = 0;
         for (Depense d : toutes) {
             if (!Utils.estCeMois(d.getDate())) {
                 continue;
             }
-            totalMois += d.getMontant();
+            totalMoisCents += d.getMontantCents();
             for (int i = 0; i < categories.length; i++) {
                 if (categories[i].equals(d.getCategorie())) {
-                    totaux[i] += d.getMontant();
+                    totauxCents[i] += d.getMontantCents();
                 }
             }
         }
 
         for (int i = 0; i < categories.length; i++) {
             int pourcent = 0;
-            if (totalMois > 0) {
-                pourcent = (int) Math.round(totaux[i] * 100 / totalMois);
+            if (totalMoisCents > 0) {
+                pourcent = (int) Math.round((double) totauxCents[i] * 100 / totalMoisCents);
             }
-            ajouterLigne(categories[i], Utils.formatMontant(totaux[i]),
+            ajouterLigne(categories[i], Utils.formatMontant(totauxCents[i]),
                     getString(R.string.pourcent, pourcent), false);
         }
-        ajouterLigne(getString(R.string.total_mois), Utils.formatMontant(totalMois), "", true);
+        ajouterLigne(getString(R.string.total_mois), Utils.formatMontant(totalMoisCents), "", true);
     }
 
     private void ajouterLigne(String nom, String montant, String pourcent, boolean gras) {
@@ -216,7 +216,7 @@ public class DepensesActivity extends BaseActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.supprimer_titre)
                 .setMessage(getString(R.string.supprimer_message, d.getMarchand(),
-                        Utils.formatMontant(d.getMontant())))
+                        Utils.formatMontant(d.getMontantCents())))
                 .setNegativeButton(R.string.annuler, null)
                 .setPositiveButton(R.string.supprimer, new DialogInterface.OnClickListener() {
                     @Override

@@ -27,8 +27,8 @@ public class BudgetsActivity extends BaseActivity {
     private ListView listBudgets;
 
     private ArrayList<String> categories = new ArrayList<>();
-    private double[] budgets;
-    private double[] depenses;
+    private long[] budgetsCents;
+    private long[] depensesCents;
     private ArrayAdapter<String> adapter;
     private DatabaseHelper db;
 
@@ -51,8 +51,8 @@ public class BudgetsActivity extends BaseActivity {
         for (String nom : noms) {
             categories.add(nom);
         }
-        budgets = new double[categories.size()];
-        depenses = new double[categories.size()];
+        budgetsCents = new long[categories.size()];
+        depensesCents = new long[categories.size()];
 
         // one row per category: icon, name, "620 / 600", progress bar
         adapter = new ArrayAdapter<String>(this, R.layout.item_budget, R.id.txtCategorie, categories) {
@@ -65,12 +65,12 @@ public class BudgetsActivity extends BaseActivity {
                 ProgressBar progress = ligne.findViewById(R.id.progressCategorie);
 
                 imgIcone.setImageResource(Utils.iconeCategorie(categories.get(position)));
-                txtMontants.setText(getString(R.string.sur, Utils.formatMontantCourt(depenses[position]),
-                        Utils.formatMontantCourt(budgets[position])));
+                txtMontants.setText(getString(R.string.sur, Utils.formatMontantCourt(depensesCents[position]),
+                        Utils.formatMontantCourt(budgetsCents[position])));
 
                 int pourcent = 0;
-                if (budgets[position] > 0) {
-                    pourcent = (int) Math.round(depenses[position] * 100 / budgets[position]);
+                if (budgetsCents[position] > 0) {
+                    pourcent = (int) Math.round((double) depensesCents[position] * 100 / budgetsCents[position]);
                 }
                 progress.setProgress(Math.min(pourcent, 100));
                 int couleur = ThemeHelper.getStatusColor(BudgetsActivity.this, pourcent);
@@ -90,7 +90,7 @@ public class BudgetsActivity extends BaseActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 String categorie = categories.get(position);
-                demanderBudget(getString(R.string.budget_de, categorie), categorie, budgets[position]);
+                demanderBudget(getString(R.string.budget_de, categorie), categorie, budgetsCents[position]);
             }
         });
 
@@ -111,21 +111,21 @@ public class BudgetsActivity extends BaseActivity {
 
     private void charger() {
         String mois = Utils.moisCourant();
-        double totalDepense = 0;
+        long totalDepenseCents = 0;
         StringBuilder alertes = new StringBuilder();
 
         for (int i = 0; i < categories.size(); i++) {
-            budgets[i] = db.getBudget(categories.get(i));
-            depenses[i] = db.totalCategorieMois(categories.get(i), mois);
-            totalDepense += depenses[i];
+            budgetsCents[i] = db.getBudget(categories.get(i));
+            depensesCents[i] = db.totalCategorieMois(categories.get(i), mois);
+            totalDepenseCents += depensesCents[i];
 
             // banner: "Transport dépasse le budget de 20 MAD"
-            if (budgets[i] > 0 && depenses[i] > budgets[i]) {
+            if (budgetsCents[i] > 0 && depensesCents[i] > budgetsCents[i]) {
                 if (alertes.length() > 0) {
                     alertes.append("\n");
                 }
                 alertes.append(getString(R.string.alerte_depasse, categories.get(i),
-                        Utils.formatMontantCourt(depenses[i] - budgets[i])));
+                        Utils.formatMontantCourt(depensesCents[i] - budgetsCents[i])));
             }
         }
         adapter.notifyDataSetChanged();
@@ -137,12 +137,12 @@ public class BudgetsActivity extends BaseActivity {
             txtAlerte.setVisibility(View.GONE);
         }
 
-        double budgetTotal = db.getBudget(DatabaseHelper.BUDGET_TOTAL);
-        double reste = budgetTotal - totalDepense;
-        txtBudgetTotal.setText(Utils.formatMontantCourt(budgetTotal));
-        txtDepenseTotal.setText(Utils.formatMontantCourt(totalDepense));
-        txtResteTotal.setText(Utils.formatMontantCourt(reste));
-        if (reste < 0) {
+        long budgetTotalCents = db.getBudget(DatabaseHelper.BUDGET_TOTAL);
+        long resteCents = budgetTotalCents - totalDepenseCents;
+        txtBudgetTotal.setText(Utils.formatMontantCourt(budgetTotalCents));
+        txtDepenseTotal.setText(Utils.formatMontantCourt(totalDepenseCents));
+        txtResteTotal.setText(Utils.formatMontantCourt(resteCents));
+        if (resteCents < 0) {
             txtResteTotal.setTextColor(ThemeHelper.getColor(this, R.attr.colorDanger));
         } else {
             txtResteTotal.setTextColor(ThemeHelper.getColor(this, R.attr.colorNumberApp));
@@ -150,12 +150,12 @@ public class BudgetsActivity extends BaseActivity {
     }
 
     // dialog with an EditText to type the new budget
-    private void demanderBudget(String titre, final String categorie, double valeurActuelle) {
+    private void demanderBudget(String titre, final String categorie, long valeurActuelsCents) {
         final EditText edit = new EditText(this);
         // accept "1500.50" and "1500,50", with the number keyboard
         edit.setKeyListener(DigitsKeyListener.getInstance("0123456789.,"));
         edit.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-        edit.setText(Utils.montantPourSaisie(valeurActuelle));
+        edit.setText(Utils.montantPourSaisie(valeurActuelsCents));
         edit.setSelectAllOnFocus(true);
         int marge = (int) (20 * getResources().getDisplayMetrics().density);
         edit.setPadding(marge, edit.getPaddingTop(), marge, edit.getPaddingBottom());
@@ -168,12 +168,12 @@ public class BudgetsActivity extends BaseActivity {
                 .setPositiveButton(R.string.enregistrer, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        double montant = Utils.parseMontant(edit.getText().toString());
-                        if (montant <= 0) {
+                        long montantCents = Utils.parseMontant(edit.getText().toString());
+                        if (montantCents <= 0) {
                             Toast.makeText(BudgetsActivity.this, R.string.erreur_budget, Toast.LENGTH_SHORT).show();
                             return;
                         }
-                        db.setBudget(categorie, montant);
+                        db.setBudget(categorie, montantCents);
                         Toast.makeText(BudgetsActivity.this, R.string.budget_enregistre, Toast.LENGTH_SHORT).show();
                         charger();
                     }

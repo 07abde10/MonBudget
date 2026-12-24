@@ -74,7 +74,7 @@ public class RecusActivity extends BaseActivity {
                 TextView txtBadge = ligne.findViewById(R.id.txtBadge);
 
                 txtDate.setText(Utils.labelDate(RecusActivity.this, r.getDate()));
-                txtMontant.setText(getString(R.string.montant_mad, Utils.formatMontant(r.getMontant())));
+                txtMontant.setText(getString(R.string.montant_mad, Utils.formatMontant(r.getMontantCents())));
                 if (r.estLie()) {
                     txtBadge.setVisibility(View.GONE);
                 } else {
@@ -148,8 +148,8 @@ public class RecusActivity extends BaseActivity {
         String recherche = editRecherche.getText().toString().trim().toLowerCase(Locale.FRENCH);
         affiches.clear();
         for (Recu r : tous) {
-            String texte = (r.getMarchand() + " " + Utils.formatMontant(r.getMontant()) + " "
-                    + Utils.montantPourSaisie(r.getMontant())).toLowerCase(Locale.FRENCH);
+            String texte = (r.getMarchand() + " " + Utils.formatMontant(r.getMontantCents()) + " "
+                    + Utils.montantPourSaisie(r.getMontantCents())).toLowerCase(Locale.FRENCH);
             if (recherche.isEmpty() || texte.contains(recherche)) {
                 affiches.add(r);
             }
@@ -233,16 +233,16 @@ public class RecusActivity extends BaseActivity {
             @Override
             public void onClick(View v) {
                 String marchand = editMarchand.getText().toString().trim();
-                double montant = Utils.parseMontant(editMontant.getText().toString());
+                long montantCents = Utils.parseMontant(editMontant.getText().toString());
                 if (marchand.isEmpty()) {
                     Toast.makeText(RecusActivity.this, R.string.erreur_marchand, Toast.LENGTH_SHORT).show();
                     return;
                 }
-                if (montant <= 0) {
+                if (montantCents <= 0) {
                     Toast.makeText(RecusActivity.this, R.string.erreur_montant, Toast.LENGTH_SHORT).show();
                     return;
                 }
-                db.ajouterRecu(chemin, marchand, montant, Utils.aujourdhui());
+                db.ajouterRecu(chemin, marchand, montantCents, Utils.aujourdhui());
                 Toast.makeText(RecusActivity.this, R.string.recu_ajoute, Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
                 rafraichir();

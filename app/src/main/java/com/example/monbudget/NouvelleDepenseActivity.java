@@ -156,7 +156,7 @@ public class NouvelleDepenseActivity extends BaseActivity {
             return;
         }
         txtTitre.setText(R.string.titre_modifier);
-        editMontant.setText(Utils.montantPourSaisie(d.getMontant()));
+        editMontant.setText(Utils.montantPourSaisie(d.getMontantCents()));
         editMarchand.setText(d.getMarchand());
         dateChoisie = d.getDate();
         cocherCategorie(d.getCategorie());
@@ -183,8 +183,8 @@ public class NouvelleDepenseActivity extends BaseActivity {
         }
         photoPath = recu.getPhoto();
         editMarchand.setText(recu.getMarchand());
-        if (recu.getMontant() > 0) {
-            editMontant.setText(Utils.montantPourSaisie(recu.getMontant()));
+        if (recu.getMontantCents() > 0) {
+            editMontant.setText(Utils.montantPourSaisie(recu.getMontantCents()));
         }
         if (recu.getDate() != null) {
             dateChoisie = recu.getDate();
@@ -306,16 +306,16 @@ public class NouvelleDepenseActivity extends BaseActivity {
     // ---------- save ----------
 
     private void enregistrer() {
-        double montant = Utils.parseMontant(editMontant.getText().toString());
+        long montantCents = Utils.parseMontant(editMontant.getText().toString());
         String marchand = editMarchand.getText().toString().trim();
         int idCoche = radioCategorie.getCheckedRadioButtonId();
 
-        if (montant <= 0) {
+        if (montantCents <= 0) {
             Toast.makeText(this, R.string.erreur_montant, Toast.LENGTH_SHORT).show();
             editMontant.requestFocus();
             return;
         }
-        if (montant > 1000000) {
+        if (montantCents > 100000000) {   // 1,000,000.00 MAD max
             Toast.makeText(this, R.string.erreur_montant_grand, Toast.LENGTH_SHORT).show();
             editMontant.requestFocus();
             return;
@@ -332,7 +332,7 @@ public class NouvelleDepenseActivity extends BaseActivity {
         RadioButton boutonCoche = findViewById(idCoche);
         String categorie = boutonCoche.getText().toString();
 
-        Depense d = new Depense(depenseId, montant, categorie, marchand, dateChoisie, paiementChoisi);
+        Depense d = new Depense(depenseId, montantCents, categorie, marchand, dateChoisie, paiementChoisi);
         if (depenseId == -1) {
             long nouvelId = db.ajouterDepense(d);
             d.setId((int) nouvelId);

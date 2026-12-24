@@ -34,7 +34,7 @@ public class StatistiquesActivity extends BaseActivity {
     private Button btnActualiser;
 
     private DatabaseHelper db;
-    private double totalMois = 0;
+    private long totalMoisCents = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,24 +73,23 @@ public class StatistiquesActivity extends BaseActivity {
 
         String mois = Utils.moisCourant();
         String[] categories = getResources().getStringArray(R.array.categories);
-        double[] totaux = new double[categories.length];
-        totalMois = 0;
+        long[] totauxCents = new long[categories.length];
+        totalMoisCents = 0;
         for (int i = 0; i < categories.length; i++) {
-            totaux[i] = db.totalCategorieMois(categories[i], mois);
-            totalMois += totaux[i];
+            totauxCents[i] = db.totalCategorieMois(categories[i], mois);
+            totalMoisCents += totauxCents[i];
         }
 
         for (int i = 0; i < categories.length; i++) {
             int pourcent = 0;
-            if (totalMois > 0) {
-                pourcent = (int) Math.round(totaux[i] * 100 / totalMois);
+            if (totalMoisCents > 0) {
+                pourcent = (int) Math.round((double) totauxCents[i] * 100 / totalMoisCents);
             }
-            double budget = db.getBudget(categories[i]);
             TableRow ligne = new TableRow(this);
             ligne.addView(cellule(categories[i], Gravity.START, false));
-            ligne.addView(cellule(Utils.formatMontant(totaux[i]), Gravity.END, false));
+            ligne.addView(cellule(Utils.formatMontant(totauxCents[i]), Gravity.END, false));
             ligne.addView(cellule(getString(R.string.pourcent, pourcent), Gravity.END, false));
-            ligne.addView(cellule(Utils.formatMontantCourt(budget), Gravity.END, false));
+            ligne.addView(cellule(Utils.formatMontantCourt(db.getBudget(categories[i])), Gravity.END, false));
             tableStats.addView(ligne);
         }
 
@@ -103,13 +102,13 @@ public class StatistiquesActivity extends BaseActivity {
         }
         TableRow ligneTotal = new TableRow(this);
         ligneTotal.addView(cellule(getString(R.string.total_mois), Gravity.START, true));
-        ligneTotal.addView(cellule(Utils.formatMontant(totalMois), Gravity.END, true));
+        ligneTotal.addView(cellule(Utils.formatMontant(totalMoisCents), Gravity.END, true));
         ligneTotal.addView(cellule(getString(R.string.nb_depenses, nombre), Gravity.END, true));
         ligneTotal.addView(cellule(Utils.formatMontantCourt(db.getBudget(DatabaseHelper.BUDGET_TOTAL)),
                 Gravity.END, true));
         tableStats.addView(ligneTotal);
 
-        txtTotal.setText(getString(R.string.montant_mad, Utils.formatMontant(totalMois)));
+        txtTotal.setText(getString(R.string.montant_mad, Utils.formatMontant(totalMoisCents)));
     }
 
     private TextView cellule(String texte, int gravite, boolean gras) {
@@ -197,8 +196,8 @@ public class StatistiquesActivity extends BaseActivity {
             Toast.makeText(this, R.string.erreur_connexion, Toast.LENGTH_LONG).show();
             return;
         }
-        txtEur.setText(String.format(Locale.FRANCE, "%,.2f €", totalMois * tauxEur));
-        txtUsd.setText(String.format(Locale.FRANCE, "%,.2f $", totalMois * tauxUsd));
+        txtEur.setText(String.format(Locale.FRANCE, "%,.2f €", (totalMoisCents / 100.0) * tauxEur));
+        txtUsd.setText(String.format(Locale.FRANCE, "%,.2f $", (totalMoisCents / 100.0) * tauxUsd));
         txtInfoTaux.setText(getString(R.string.taux_info,
                 String.format(Locale.FRANCE, "%.4f", tauxEur),
                 String.format(Locale.FRANCE, "%.4f", tauxUsd)));

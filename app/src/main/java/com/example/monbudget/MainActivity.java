@@ -38,6 +38,15 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // si aucun utilisateur n'est connecté, on redirige vers l'écran de connexion
+        SessionManager session = new SessionManager(this);
+        if (!session.isLoggedIn()) {
+            startActivity(new Intent(this, ConnexionActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
         db = new DatabaseHelper(this);
 
@@ -61,7 +70,11 @@ public class MainActivity extends BaseActivity {
 
         NavHelper.setup(this, NavHelper.ACCUEIL);
 
-        txtBonjour.setText(getString(R.string.bonjour_nom, getString(R.string.default_user_name)));
+        String nomUtilisateur = new SessionManager(this).getNom();
+        if (nomUtilisateur == null) {
+            nomUtilisateur = "";
+        }
+        txtBonjour.setText(getString(R.string.bonjour_nom, nomUtilisateur));
 
         // super.getView() puts toString() (the merchant) in txtTitre,
         // then we fill the category/date line and the amount
@@ -76,7 +89,7 @@ public class MainActivity extends BaseActivity {
 
                 String quand = Utils.labelDate(MainActivity.this, d.getDate());
                 txtSousTitre.setText(getString(R.string.categorie_date, d.getCategorie(), quand));
-                txtMontant.setText(getString(R.string.moins_montant, Utils.formatMontant(d.getMontant())));
+                txtMontant.setText(getString(R.string.moins_montant, Utils.formatMontant(d.getMontantCents())));
                 return ligne;
             }
         };
@@ -121,49 +134,49 @@ public class MainActivity extends BaseActivity {
 
     private void chargerDonnees() {
         ArrayList<Depense> toutes = db.getDepenses();   // already sorted, newest first
-        double budgetMois = db.getBudget(DatabaseHelper.BUDGET_TOTAL);
+        long budgetMoisCents = db.getBudget(DatabaseHelper.BUDGET_TOTAL);
 
-        double totalMois = 0;
-        double totalSemaine = 0;
+        long totalMoisCents = 0;
+        long totalSemaineCents = 0;
         for (Depense d : toutes) {
             if (Utils.estCeMois(d.getDate())) {
-                totalMois += d.getMontant();
+                totalMoisCents += d.getMontantCents();
             }
             if (Utils.estCetteSemaine(d.getDate())) {
-                totalSemaine += d.getMontant();
+                totalSemaineCents += d.getMontantCents();
             }
         }
 
-        double reste = budgetMois - totalMois;
+        long resteCents = budgetMoisCents - totalMoisCents;
         int pourcent = 0;
-        if (budgetMois > 0) {
-            pourcent = (int) Math.round(totalMois * 100 / budgetMois);
+        if (budgetMoisCents > 0) {
+            pourcent = (int) Math.round((double) totalMoisCents * 100 / budgetMoisCents);
         }
 
         txtMoisLabel.setText(getString(R.string.depense_en_mois, Utils.nomMoisCourant()));
-        txtTotalMois.setText(getString(R.string.montant_mad, Utils.formatMontant(totalMois)));
+        txtTotalMois.setText(getString(R.string.montant_mad, Utils.formatMontant(totalMoisCents)));
         txtPourcent.setText(getString(R.string.pourcent_budget, pourcent));
 
         progressBudget.setProgress(Math.min(pourcent, 100));
         int couleur = ThemeHelper.getStatusColor(this, pourcent);
         progressBudget.setProgressTintList(ColorStateList.valueOf(couleur));
 
-        if (reste >= 0) {
-            txtReste.setText(getString(R.string.reste_mad, Utils.formatMontantCourt(reste)));
+        if (resteCents >= 0) {
+            txtReste.setText(getString(R.string.reste_mad, Utils.formatMontantCourt(resteCents)));
             txtReste.setTextColor(ThemeHelper.getColor(this, R.attr.colorTextApp));
         } else {
-            txtReste.setText(getString(R.string.depassement_mad, Utils.formatMontantCourt(-reste)));
+            txtReste.setText(getString(R.string.depassement_mad, Utils.formatMontantCourt(-resteCents)));
             txtReste.setTextColor(ThemeHelper.getColor(this, R.attr.colorDanger));
         }
 
         // what is left divided by the days left (today included)
-        double parJour = 0;
-        if (reste > 0) {
-            parJour = reste / Utils.joursRestantsDansMois();
+        long parJourCents = 0;
+        if (resteCents > 0) {
+            parJourCents = resteCents / Utils.joursRestantsDansMois();
         }
-        txtParJour.setText(getString(R.string.par_jour, Utils.formatMontantCourt(parJour)));
+        txtParJour.setText(getString(R.string.par_jour, Utils.formatMontantCourt(parJourCents)));
 
-        txtSemaine.setText(getString(R.string.montant_mad, Utils.formatMontantCourt(totalSemaine)));
+        txtSemaine.setText(getString(R.string.montant_mad, Utils.formatMontantCourt(totalSemaineCents)));
         afficherAujourdhui();
 
         recentes.clear();
@@ -191,7 +204,9 @@ public class MainActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
-        db.close();
+        if (db != null) {
+            db.close();
+        }
         super.onDestroy();
     }
 }

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorBackgroundApp"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_ecran">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titre_inscription"
+            android:textColor="?attr/colorTextApp"
+            android:textSize="@dimen/texte_titre"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sous_titre_inscription"
+            android:textColor="?attr/colorTextSecondaryApp"
+            android:textSize="@dimen/texte_normal" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_carte">
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/champ_nom" />
+
+            <EditText
+                android:id="@+id/editNom"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_card"
+                android:hint="@string/hint_nom"
+                android:inputType="textPersonName"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="?attr/colorTextApp"
+                android:textColorHint="?attr/colorTextSecondaryApp"
+                android:textSize="@dimen/texte_normal" />
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/champ_email" />
+
+            <EditText
+                android:id="@+id/editEmail"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_card"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="?attr/colorTextApp"
+                android:textColorHint="?attr/colorTextSecondaryApp"
+                android:textSize="@dimen/texte_normal" />
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/champ_mot_de_passe" />
+
+            <EditText
+                android:id="@+id/editPassword"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_card"
+                android:hint="@string/hint_mot_de_passe"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="?attr/colorTextApp"
+                android:textColorHint="?attr/colorTextSecondaryApp"
+                android:textSize="@dimen/texte_normal" />
+
+            <TextView
+                style="@style/TitreChamp"
+                android:text="@string/champ_confirmer_mot_de_passe" />
+
+            <EditText
+                android:id="@+id/editConfirm"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_card"
+                android:hint="@string/hint_confirmer_mot_de_passe"
+                android:inputType="textPassword"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="?attr/colorTextApp"
+                android:textColorHint="?attr/colorTextSecondaryApp"
+                android:textSize="@dimen/texte_normal" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSinscrire"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="?attr/colorAccentButton"
+            android:text="@string/bouton_sinscrire"
+            android:textColor="?attr/colorOnAccent"
+            android:textSize="@dimen/texte_normal"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtVersConnexion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="@string/lien_vers_connexion"
+            android:textColor="?attr/colorAccentButton"
+            android:textSize="@dimen/texte_normal"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

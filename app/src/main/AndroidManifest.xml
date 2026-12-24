@@ -27,6 +27,13 @@
         </activity>
 
         <activity
+            android:name=".ConnexionActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".InscriptionActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".NouvelleDepenseActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity

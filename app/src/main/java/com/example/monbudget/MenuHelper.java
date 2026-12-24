@@ -36,6 +36,15 @@ public class MenuHelper {
             return true;
         }
 
+        if (id == R.id.action_deconnexion) {
+            new SessionManager(activity).logout();
+            Intent intent = new Intent(activity, ConnexionActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(intent);
+            activity.finish();
+            return true;
+        }
+
         return false;
     }
 
