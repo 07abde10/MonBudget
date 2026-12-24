@@ -5,7 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.database.sqlite.SQLiteException;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -15,7 +14,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NOM = "monbudget.db";
-    private static final int DB_VERSION = 5;
+    private static final int DB_VERSION = 6;
 
     // name used in the budgets table for the budget of the whole month
     public static final String BUDGET_TOTAL = "TOTAL";
@@ -29,34 +28,124 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE depenses ("
+        creerTableDepenses(db, "depenses");
+        creerTableBudgets(db, "budgets");
+        creerTableUtilisateurs(db, "utilisateurs");
+        creerTableRecus(db, "recus");
+
+        // default budgets, the user can change them in the Budgets screen
+        creerBudgetsParDefaut(db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Repair the schema from what is actually stored in the database,
+        // instead of relying only on oldVersion. Earlier builds bumped the
+        // database version without recreating the money tables, so the old
+        // "montant REAL NOT NULL" column can still be present and blocks inserts.
+        migrerSchema(db);
+    }
+
+    private void migrerSchema(SQLiteDatabase db) {
+        // ---- utilisateurs ----
+        if (!tableExiste(db, "utilisateurs")) {
+            creerTableUtilisateurs(db, "utilisateurs");
+        } else {
+            if (!colonneExiste(db, "utilisateurs", "mot_de_passe_salt")) {
+                db.execSQL("ALTER TABLE utilisateurs ADD COLUMN mot_de_passe_salt TEXT NOT NULL DEFAULT ''");
+            }
+            if (!colonneExiste(db, "utilisateurs", "nom")) {
+                db.execSQL("ALTER TABLE utilisateurs ADD COLUMN nom TEXT NOT NULL DEFAULT ''");
+            }
+        }
+
+        // ---- depenses ----
+        if (!tableExiste(db, "depenses")) {
+            creerTableDepenses(db, "depenses");
+        } else if (aAncienMontant(db, "depenses") || !colonneExiste(db, "depenses", "montantCents")) {
+            recreerTableDepenses(db);
+        }
+
+        // ---- budgets ----
+        if (!tableExiste(db, "budgets")) {
+            creerTableBudgets(db, "budgets");
+            creerBudgetsParDefaut(db);
+        } else if (aAncienMontant(db, "budgets") || !colonneExiste(db, "budgets", "montantCents")) {
+            recreerTableBudgets(db);
+        }
+
+        // ---- recus ----
+        if (!tableExiste(db, "recus")) {
+            creerTableRecus(db, "recus");
+        } else if (aAncienMontant(db, "recus") || !colonneExiste(db, "recus", "montantCents")) {
+            recreerTableRecus(db);
+        }
+    }
+
+    // true if the old REAL "montant" column still exists
+    private boolean aAncienMontant(SQLiteDatabase db, String table) {
+        return colonneExiste(db, table, "montant");
+    }
+
+    private boolean tableExiste(SQLiteDatabase db, String table) {
+        Cursor c = db.rawQuery(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                new String[]{table});
+        boolean existe = c.moveToFirst();
+        c.close();
+        return existe;
+    }
+
+    private boolean colonneExiste(SQLiteDatabase db, String table, String colonne) {
+        Cursor c = db.rawQuery("PRAGMA table_info(" + table + ")", null);
+        boolean existe = false;
+        int idxNom = c.getColumnIndex("name");
+        while (c.moveToNext()) {
+            if (colonne.equals(c.getString(idxNom))) {
+                existe = true;
+                break;
+            }
+        }
+        c.close();
+        return existe;
+    }
+
+    private void creerTableDepenses(SQLiteDatabase db, String nom) {
+        db.execSQL("CREATE TABLE " + nom + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "montantCents INTEGER NOT NULL, "
                 + "categorie TEXT NOT NULL, "
                 + "marchand TEXT NOT NULL, "
                 + "date TEXT NOT NULL, "
                 + "paiement TEXT)");
+    }
 
-        db.execSQL("CREATE TABLE budgets ("
+    private void creerTableBudgets(SQLiteDatabase db, String nom) {
+        db.execSQL("CREATE TABLE " + nom + " ("
                 + "categorie TEXT PRIMARY KEY, "
                 + "montantCents INTEGER NOT NULL)");
+    }
 
-        db.execSQL("CREATE TABLE utilisateurs ("
+    private void creerTableUtilisateurs(SQLiteDatabase db, String nom) {
+        db.execSQL("CREATE TABLE " + nom + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "email TEXT NOT NULL UNIQUE, "
                 + "mot_de_passe TEXT NOT NULL, "
                 + "mot_de_passe_salt TEXT NOT NULL, "
                 + "nom TEXT NOT NULL DEFAULT '')");
+    }
 
-        db.execSQL("CREATE TABLE recus ("
+    private void creerTableRecus(SQLiteDatabase db, String nom) {
+        db.execSQL("CREATE TABLE " + nom + " ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "photo TEXT NOT NULL, "
                 + "marchand TEXT, "
                 + "montantCents INTEGER, "
                 + "date TEXT, "
                 + "depense_id INTEGER)");
+    }
 
-        // default budgets, the user can change them in the Budgets screen
+    private void creerBudgetsParDefaut(SQLiteDatabase db) {
         String[] categories = context.getResources().getStringArray(R.array.categories);
         long[] montantsCents = {200000, 60000, 150000, 80000, 50000};
         ajouterBudget(db, BUDGET_TOTAL, 600000);
@@ -65,95 +154,71 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // v1 -> v2: add the utilisateurs table without wiping existing data
-        if (oldVersion < 2) {
-            db.execSQL("CREATE TABLE IF NOT EXISTS utilisateurs ("
-                    + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    + "email TEXT NOT NULL UNIQUE, "
-                    + "mot_de_passe TEXT NOT NULL, "
-                    + "mot_de_passe_salt TEXT NOT NULL)");
+    // rebuild a table to drop the legacy REAL "montant" column and keep montantCents
+    private void recreerTableDepenses(SQLiteDatabase db) {
+        boolean aCents = colonneExiste(db, "depenses", "montantCents");
+        boolean aMontant = colonneExiste(db, "depenses", "montant");
+        String exprMontant;
+        if (aCents && aMontant) {
+            exprMontant = "CASE WHEN montantCents IS NOT NULL THEN montantCents "
+                    + "WHEN montant IS NOT NULL THEN CAST(ROUND(montant * 100) AS INTEGER) ELSE 0 END";
+        } else if (aCents) {
+            exprMontant = "COALESCE(montantCents, 0)";
+        } else if (aMontant) {
+            exprMontant = "COALESCE(CAST(ROUND(montant * 100) AS INTEGER), 0)";
+        } else {
+            exprMontant = "0";
         }
-        // v2 -> v3: add salt column (if missing), convert montant REAL -> montantCents INTEGER
-        if (oldVersion < 3) {
-            try {
-                db.execSQL("ALTER TABLE utilisateurs ADD COLUMN mot_de_passe_salt TEXT DEFAULT ''");
-            } catch (SQLiteException e) {
-                // column already exists, ignore
-            }
-        }
-        // v3 -> v4: safety net for anyone stuck on v3
-        if (oldVersion < 4) {
-            try {
-                db.execSQL("ALTER TABLE utilisateurs ADD COLUMN mot_de_passe_salt TEXT DEFAULT ''");
-            } catch (SQLiteException e) {
-                // column already exists, ignore
-            }
-        }
-        // v4 -> v5: add the nom (name) column to utilisateurs
-        if (oldVersion < 5) {
-            try {
-                db.execSQL("ALTER TABLE utilisateurs ADD COLUMN nom TEXT NOT NULL DEFAULT ''");
-            } catch (SQLiteException e) {
-                // column already exists, ignore
-            }
-        }
-
-        // for any upgrade from v2 or earlier, recreate the money tables
-        // to replace montant REAL NOT NULL with montantCents INTEGER
-        // (the old NOT NULL column blocks inserts if we only set montantCents)
-        if (oldVersion < 3) {
-            migrerTableDepenses(db);
-            migrerTableBudgets(db);
-            migrerTableRecus(db);
-        }
+        db.execSQL("DROP TABLE IF EXISTS depenses_new");
+        creerTableDepenses(db, "depenses_new");
+        db.execSQL("INSERT INTO depenses_new (id, montantCents, categorie, marchand, date, paiement) "
+                + "SELECT id, " + exprMontant + ", categorie, marchand, date, paiement FROM depenses");
+        db.execSQL("DROP TABLE depenses");
+        db.execSQL("ALTER TABLE depenses_new RENAME TO depenses");
     }
 
-    // recreate a table with montantCents INTEGER instead of montant REAL, converting data
-    private void migrerTable(SQLiteDatabase db, String nomTable, String colonnesSansMontant, String requeteCopie) {
-        String nouvelleTable = nomTable + "_new";
-        try {
-            db.execSQL("CREATE TABLE " + nouvelleTable + " (" + colonnesSansMontant + ")");
-            db.execSQL(requeteCopie);
-            db.execSQL("DROP TABLE " + nomTable);
-            db.execSQL("ALTER TABLE " + nouvelleTable + " RENAME TO " + nomTable);
-        } catch (SQLiteException e) {
-            // if anything fails, leave the table as-is
-            try { db.execSQL("DROP TABLE IF EXISTS " + nouvelleTable); } catch (SQLiteException ignored) {}
+    private void recreerTableBudgets(SQLiteDatabase db) {
+        boolean aCents = colonneExiste(db, "budgets", "montantCents");
+        boolean aMontant = colonneExiste(db, "budgets", "montant");
+        String exprMontant;
+        if (aCents && aMontant) {
+            exprMontant = "CASE WHEN montantCents IS NOT NULL THEN montantCents "
+                    + "WHEN montant IS NOT NULL THEN CAST(ROUND(montant * 100) AS INTEGER) ELSE 0 END";
+        } else if (aCents) {
+            exprMontant = "COALESCE(montantCents, 0)";
+        } else if (aMontant) {
+            exprMontant = "COALESCE(CAST(ROUND(montant * 100) AS INTEGER), 0)";
+        } else {
+            exprMontant = "0";
         }
+        db.execSQL("DROP TABLE IF EXISTS budgets_new");
+        creerTableBudgets(db, "budgets_new");
+        db.execSQL("INSERT INTO budgets_new (categorie, montantCents) "
+                + "SELECT categorie, " + exprMontant + " FROM budgets");
+        db.execSQL("DROP TABLE budgets");
+        db.execSQL("ALTER TABLE budgets_new RENAME TO budgets");
     }
 
-    private void migrerTableDepenses(SQLiteDatabase db) {
-        migrerTable(db, "depenses",
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                        + "montantCents INTEGER NOT NULL, "
-                        + "categorie TEXT NOT NULL, "
-                        + "marchand TEXT NOT NULL, "
-                        + "date TEXT NOT NULL, "
-                        + "paiement TEXT",
-                "INSERT INTO depenses_new (id, montantCents, categorie, marchand, date, paiement) "
-                        + "SELECT id, ROUND(montant * 100), categorie, marchand, date, paiement FROM depenses");
-    }
-
-    private void migrerTableBudgets(SQLiteDatabase db) {
-        migrerTable(db, "budgets",
-                "categorie TEXT PRIMARY KEY, "
-                        + "montantCents INTEGER NOT NULL",
-                "INSERT INTO budgets_new (categorie, montantCents) "
-                        + "SELECT categorie, ROUND(montant * 100) FROM budgets");
-    }
-
-    private void migrerTableRecus(SQLiteDatabase db) {
-        migrerTable(db, "recus",
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                        + "photo TEXT NOT NULL, "
-                        + "marchand TEXT, "
-                        + "montantCents INTEGER, "
-                        + "date TEXT, "
-                        + "depense_id INTEGER",
-                "INSERT INTO recus_new (id, photo, marchand, montantCents, date, depense_id) "
-                        + "SELECT id, photo, marchand, ROUND(montant * 100), date, depense_id FROM recus");
+    private void recreerTableRecus(SQLiteDatabase db) {
+        boolean aCents = colonneExiste(db, "recus", "montantCents");
+        boolean aMontant = colonneExiste(db, "recus", "montant");
+        String exprMontant;
+        if (aCents && aMontant) {
+            exprMontant = "CASE WHEN montantCents IS NOT NULL THEN montantCents "
+                    + "WHEN montant IS NOT NULL THEN CAST(ROUND(montant * 100) AS INTEGER) ELSE NULL END";
+        } else if (aCents) {
+            exprMontant = "montantCents";
+        } else if (aMontant) {
+            exprMontant = "CASE WHEN montant IS NOT NULL THEN CAST(ROUND(montant * 100) AS INTEGER) ELSE NULL END";
+        } else {
+            exprMontant = "NULL";
+        }
+        db.execSQL("DROP TABLE IF EXISTS recus_new");
+        creerTableRecus(db, "recus_new");
+        db.execSQL("INSERT INTO recus_new (id, photo, marchand, montantCents, date, depense_id) "
+                + "SELECT id, photo, marchand, " + exprMontant + ", date, depense_id FROM recus");
+        db.execSQL("DROP TABLE recus");
+        db.execSQL("ALTER TABLE recus_new RENAME TO recus");
     }
 
     private void ajouterBudget(SQLiteDatabase db, String categorie, long montantCents) {

@@ -76,6 +76,7 @@
     <string name="erreur_camera">Aucune application appareil photo</string>
     <string name="erreur_galerie">Impossible d\'ouvrir l\'image</string>
     <string name="erreur_photo">Photo introuvable</string>
+    <string name="erreur_enregistrement">Impossible d\'enregistrer la dépense</string>
     <string name="permission_camera_refusee">Permission refusée : la photo du reçu n\'est pas possible sans l\'appareil photo.</string>
 
     <string name="rechercher_depense">Rechercher (marchand ou catégorie)</string>

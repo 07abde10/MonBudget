@@ -335,6 +335,10 @@ public class NouvelleDepenseActivity extends BaseActivity {
         Depense d = new Depense(depenseId, montantCents, categorie, marchand, dateChoisie, paiementChoisi);
         if (depenseId == -1) {
             long nouvelId = db.ajouterDepense(d);
+            if (nouvelId == -1) {
+                Toast.makeText(this, R.string.erreur_enregistrement, Toast.LENGTH_SHORT).show();
+                return;
+            }
             d.setId((int) nouvelId);
         } else {
             db.modifierDepense(d);
