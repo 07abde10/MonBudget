@@ -77,40 +77,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         // v2 -> v3: add salt column (if missing), convert montant REAL -> montantCents INTEGER
         if (oldVersion < 3) {
-            // add salt column if it does not exist yet (idempotent)
             try {
                 db.execSQL("ALTER TABLE utilisateurs ADD COLUMN mot_de_passe_salt TEXT DEFAULT ''");
             } catch (SQLiteException e) {
                 // column already exists, ignore
             }
-
-            // convert montant REAL columns to montantCents INTEGER (x100)
-            String[] tables = {"depenses", "budgets", "recus"};
-            for (String table : tables) {
-                try {
-                    db.execSQL("ALTER TABLE " + table + " ADD COLUMN montantCents INTEGER");
-                } catch (SQLiteException e) {
-                    // column already exists, ignore
-                }
-                // copy converted values from the old REAL column
-                db.execSQL("UPDATE " + table + " SET montantCents = ROUND(montant * 100) WHERE montantCents IS NULL");
-            }
         }
-        // v3 -> v4: same idempotent operations as a safety net for anyone stuck on v3
+        // v3 -> v4: safety net for anyone stuck on v3
         if (oldVersion < 4) {
             try {
                 db.execSQL("ALTER TABLE utilisateurs ADD COLUMN mot_de_passe_salt TEXT DEFAULT ''");
             } catch (SQLiteException e) {
                 // column already exists, ignore
-            }
-            String[] tablesV4 = {"depenses", "budgets", "recus"};
-            for (String table : tablesV4) {
-                try {
-                    db.execSQL("ALTER TABLE " + table + " ADD COLUMN montantCents INTEGER");
-                } catch (SQLiteException e) {
-                    // column already exists, ignore
-                }
-                db.execSQL("UPDATE " + table + " SET montantCents = ROUND(montant * 100) WHERE montantCents IS NULL");
             }
         }
         // v4 -> v5: add the nom (name) column to utilisateurs
@@ -121,6 +99,61 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 // column already exists, ignore
             }
         }
+
+        // for any upgrade from v2 or earlier, recreate the money tables
+        // to replace montant REAL NOT NULL with montantCents INTEGER
+        // (the old NOT NULL column blocks inserts if we only set montantCents)
+        if (oldVersion < 3) {
+            migrerTableDepenses(db);
+            migrerTableBudgets(db);
+            migrerTableRecus(db);
+        }
+    }
+
+    // recreate a table with montantCents INTEGER instead of montant REAL, converting data
+    private void migrerTable(SQLiteDatabase db, String nomTable, String colonnesSansMontant, String requeteCopie) {
+        String nouvelleTable = nomTable + "_new";
+        try {
+            db.execSQL("CREATE TABLE " + nouvelleTable + " (" + colonnesSansMontant + ")");
+            db.execSQL(requeteCopie);
+            db.execSQL("DROP TABLE " + nomTable);
+            db.execSQL("ALTER TABLE " + nouvelleTable + " RENAME TO " + nomTable);
+        } catch (SQLiteException e) {
+            // if anything fails, leave the table as-is
+            try { db.execSQL("DROP TABLE IF EXISTS " + nouvelleTable); } catch (SQLiteException ignored) {}
+        }
+    }
+
+    private void migrerTableDepenses(SQLiteDatabase db) {
+        migrerTable(db, "depenses",
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                        + "montantCents INTEGER NOT NULL, "
+                        + "categorie TEXT NOT NULL, "
+                        + "marchand TEXT NOT NULL, "
+                        + "date TEXT NOT NULL, "
+                        + "paiement TEXT",
+                "INSERT INTO depenses_new (id, montantCents, categorie, marchand, date, paiement) "
+                        + "SELECT id, ROUND(montant * 100), categorie, marchand, date, paiement FROM depenses");
+    }
+
+    private void migrerTableBudgets(SQLiteDatabase db) {
+        migrerTable(db, "budgets",
+                "categorie TEXT PRIMARY KEY, "
+                        + "montantCents INTEGER NOT NULL",
+                "INSERT INTO budgets_new (categorie, montantCents) "
+                        + "SELECT categorie, ROUND(montant * 100) FROM budgets");
+    }
+
+    private void migrerTableRecus(SQLiteDatabase db) {
+        migrerTable(db, "recus",
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                        + "photo TEXT NOT NULL, "
+                        + "marchand TEXT, "
+                        + "montantCents INTEGER, "
+                        + "date TEXT, "
+                        + "depense_id INTEGER",
+                "INSERT INTO recus_new (id, photo, marchand, montantCents, date, depense_id) "
+                        + "SELECT id, photo, marchand, ROUND(montant * 100), date, depense_id FROM recus");
     }
 
     private void ajouterBudget(SQLiteDatabase db, String categorie, long montantCents) {
